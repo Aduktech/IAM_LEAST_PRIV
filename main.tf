@@ -47,10 +47,15 @@ resource "aws_iam_role_policy" "aduktech_policy" {
     Statement = [
       {
         Action = [
-          "s3:*"
+          "s3:GetObject",
+          "s3:PutObject",
+          "s3:ListBucket"
         ],
         Effect   = "Allow"
-        Resource = "*"
+        Resource = [
+          aws_s3_bucket.aduktech_bucket.arn,
+          "${aws_s3_bucket.aduktech_bucket.arn}/*"
+        ]
       },
     ]
   })
